@@ -50,6 +50,19 @@ The theme makes no network requests, writes no files, and runs no shell
 commands. Its CSS depends on the Portal layout and may need updates when
 Hermes changes that layout.
 
+## Contributing and releases
+
+Make every change on a branch from `main` and open a pull request.
+We use `main` for releases. **Release automation is off.** Merging a PR
+doesn’t publish the theme or submit it to the Hermes Marketplace.
+
+The maintainer can ask an agent with GitHub access to follow the
+[release steps](AGENTS.md#release-on-request). For example, “Prepare the
+next patch release of Portal Refined. After I approve the merge, publish
+the GitHub release and submit it to the Hermes Marketplace.”
+
+Hermes maintainers review each submission before it appears in the catalog.
+
 ## Screenshots
 
 These previews use Hermes Desktop components with a sample conversation and fictional agents. The [cabin photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1250&q=90) comes from Unsplash.
