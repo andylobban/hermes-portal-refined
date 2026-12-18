@@ -54,10 +54,10 @@ Hermes changes that layout.
 
 These previews use Hermes Desktop components with a sample conversation and fictional agents. The [cabin photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1250&q=90) comes from Unsplash.
 
-### Dark mode
-
-![Portal Refined in dark mode with the Chats sidebar, a conversation, and the agent overview](screenshots/portal-refined-dark.png)
-
 ### Light mode
 
-![The same conversation and sidebars in Portal Refined’s light mode](screenshots/portal-refined-light.png)
+![Portal Refined in light mode with the Chats sidebar, a conversation, and the agent overview](screenshots/portal-refined-light.png)
+
+### Dark mode
+
+![The same conversation and sidebars in Portal Refined’s dark mode](screenshots/portal-refined-dark.png)
