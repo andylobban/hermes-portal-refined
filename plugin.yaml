@@ -1,0 +1,5 @@
+name: portal-refined
+version: "0.1.0"
+description: A simpler sidebar and more room for conversations.
+author: andylobban
+requires_hermes: ">=1.0.7"
