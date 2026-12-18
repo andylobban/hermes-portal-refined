@@ -306,7 +306,12 @@ const theme = {
       text-align: start;
     }
     .portal-sidebar :is(.portal-hidden-heading, .portal-hidden-row) > .portal-hidden-dot {
-      margin-inline-end: calc(var(--portal-sidebar-trailing-icon-center) - var(--portal-sidebar-avatar-inset) - .15625rem);
+      position: absolute;
+      /* Center the native .3125rem dot in the device status column. */
+      inset-inline-start: calc(var(--portal-sidebar-avatar-inset) - var(--portal-sidebar-leading-icon-offset) - .15625rem);
+    }
+    .portal-sidebar .portal-hidden-row[data-attention="unread"] .portal-agent-subtitle {
+      display: none;
     }
     .portal-sidebar .portal-hidden-row[data-attention] > .portal-hidden-show {
       inset-inline-end: var(--portal-sidebar-avatar-inset);
@@ -389,12 +394,27 @@ const theme = {
     .portal-sidebar .portal-session-row[aria-current="page"] {
       --portal-sidebar-row-selected-shadow: none;
     }
+    .portal-sidebar .portal-agent-sessions {
+      --portal-agent-name-inset: calc(var(--portal-sidebar-agent-pad-start) + var(--portal-sidebar-agent-avatar) + var(--portal-sidebar-agent-gap));
+    }
+    .portal-sidebar .portal-agent-sessions .portal-session-title {
+      font-size: 90%;
+    }
+    /* Timestamps wrap the same slot in a time element. */
+    .portal-sidebar .portal-session-meta > .portal-type-slot {
+      font-size: 80%;
+    }
+    .portal-sidebar .portal-agent-sessions .portal-branch-list {
+      /* Start the branch arrow under the parent title. */
+      padding-inline-start: calc(var(--portal-agent-name-inset) - var(--portal-sidebar-branch-pad));
+    }
     .portal-sidebar .portal-agent-sessions .portal-session-item:not([data-branch-row]) > .portal-session-row {
-      --portal-thread-row-bleed: min(.75rem, var(--portal-sidebar-gutter));
+      /* Match the margin to the whole-pixel border at fractional font sizes. */
+      --portal-thread-row-bleed: round(down, min(.75rem, var(--portal-sidebar-gutter)), 1px);
       inline-size: calc(100% + 2 * var(--portal-thread-row-bleed));
       margin-inline: calc(-1 * var(--portal-thread-row-bleed));
       border-inline: var(--portal-thread-row-bleed) solid transparent;
-      padding-inline-start: var(--portal-sidebar-agent-pad-start);
+      padding-inline-start: var(--portal-agent-name-inset);
       &::before,
       &::after {
         inset-inline: calc(-1 * var(--portal-thread-row-bleed));
@@ -402,7 +422,7 @@ const theme = {
     }
     .portal-sidebar .portal-agent-sessions .portal-session-item:not([data-branch-row]) > .portal-session-row > [data-slot="session-status"] {
       position: absolute;
-      inset-inline-start: calc(var(--portal-sidebar-agent-pad-start) - var(--portal-sidebar-leading-icon-offset) - var(--portal-sidebar-dot) / 2);
+      inset-inline-start: calc(var(--portal-sidebar-agent-pad-start) + (var(--portal-sidebar-agent-avatar) - var(--portal-sidebar-dot)) / 2);
     }
     .portal-sidebar .portal-machine-agents .portal-session-item:not([data-branch-row]) > .portal-row-action {
       inset-inline-end: calc(var(--portal-sidebar-trailing-action-inset) - var(--portal-sidebar-gutter));
