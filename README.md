@@ -55,11 +55,13 @@ Hermes changes that layout.
 Work directly on `main` or use a branch and pull request. Pushing or merging
 to `main` doesn’t publish a release or submit it to the Hermes Marketplace.
 
-When you’re ready to ship, ask an agent with maintainer access to
-**“Create a release of Portal Refined.”** The agent follows the
-[release steps](AGENTS.md#release-on-request) to publish the latest changes
-on `main` as a GitHub release and submit that commit for Hermes review.
-It bumps the patch version unless you specify a version.
+When you’re ready, tell an agent with maintainer access **“Create a release
+of Portal Refined.”** The agent drafts release notes from the changes on
+`main` and proposes the next patch version unless you specify one.
+
+You can edit the notes in chat. Once you approve the final wording, the
+agent follows the [release steps](AGENTS.md#release-on-request) to publish
+on GitHub and submit the same commit for Hermes review.
 
 ## Screenshots
 

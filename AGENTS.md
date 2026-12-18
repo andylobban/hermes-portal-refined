@@ -16,10 +16,10 @@ release version and Marketplace submission alone.
 
 ## Release on request
 
-Only the maintainer’s explicit release request starts this process.
-“Create a release” means publish a GitHub release and submit that same
-commit to the Hermes Marketplace, unless the maintainer limits the scope.
-A request to prepare a draft stops before publication.
+“Create a release” starts with a proposal. Wait for the maintainer to
+approve the release notes before publishing on GitHub and submitting the
+same commit to the Hermes Marketplace. Honor any limits on that request.
+For a draft-only request, stop after sharing the draft.
 
 ### Choose the version and source
 
@@ -35,10 +35,25 @@ A request to prepare a draft stops before publication.
    `NousResearch/hermes-agent`. If a reviewer declined the last submission,
    address the reason before resubmitting.
 
+### Review the release notes with the maintainer
+
+1. Record the proposed `origin/main` SHA. Compare it with the last published
+   release, or the last catalog submission if there’s no release yet.
+   For a first release with neither, describe what the theme does.
+2. Show the proposed version and full draft notes in chat. Describe what
+   changed for users and flag any compatibility or setup changes. Ask the
+   maintainer what to edit or whether to publish this version as written.
+3. **Stop and wait for explicit approval.** The initial release request
+   doesn’t count as approval. Apply requested edits and show the revised
+   notes for approval. Until then, leave the version, tags, GitHub releases
+   and Marketplace PRs untouched.
+4. Before publishing, fetch `origin/main` again. If the proposed changes
+   or version have changed, refresh the draft and get approval again.
+
 ### Publish on GitHub
 
 1. In a clean checkout, update `version` in `plugin.yaml`. Review the README
-   and both screenshots. Summarize changes since the last submitted commit.
+   and both screenshots.
    Run `node --test`, `git diff --check` and
    `hermes plugins validate . --install-deps`. Resolve failures before publishing.
 2. Commit and push the version change to `main`. If the maintainer requested
@@ -48,8 +63,8 @@ A request to prepare a draft stops before publication.
    its full 40-character SHA and `version` to the manifest version without
    a leading `v`. Use the same SHA throughout, even if `main` moves.
    Run `gh release create "v$version" --target "$sha" --notes-file "$notes"`
-   with `notes` set to a file containing the change summary. Reuse a matching
-   release on retry.
+   with `notes` set to a file containing the approved text verbatim. Verify
+   the published notes match. Reuse a matching release on retry.
 
 ### Submit to the Hermes Marketplace
 
@@ -65,7 +80,7 @@ A request to prepare a draft stops before publication.
    with `hermes plugins validate <theme-path> --install-deps --catalog-entry plugin-catalog/portal-refined.yaml`.
    Fix any failure before submitting. Never move a published tag.
 4. Push the catalog branch and open or update the upstream PR. Include the
-   release link, change summary, screenshots and validation results. Disclose
+   release link, approved notes, screenshots and validation results. Disclose
    the Portal CSS selectors, native bridge access and any changes to permissions
    or data use. Return both the release and PR links. Report the submission
    as pending until a Hermes maintainer merges it.
