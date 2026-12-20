@@ -27,6 +27,7 @@ const MACHINE_GLYPHS = {
 }
 
 const theme = {
+  // Hermes saves this name as the user's theme selection.
   name: 'portal-baseline',
   label: 'Portal Refined',
   description: 'A simpler sidebar and more room for conversations.',
@@ -162,11 +163,11 @@ const theme = {
       margin-block-end: var(--portal-workspace-inset-bottom);
     }
     :root[data-shell="portal"][data-global-nav-collapsed="true"]:not([data-portal-sheet]):has([data-slot="global-nav"][data-collapsed="true"]:not([data-dragging="true"]) button[data-slot="global-nav-badge"]) {
-      --portal-rail-reserve: var(--portal-baseline-mac-rail-width, var(--portal-rail-width));
+      --portal-rail-reserve: var(--portal-rail-width);
     }
     :root[data-shell="portal"]:not([data-portal-sheet]) [data-slot="global-nav"][data-collapsed="true"]:not([data-dragging="true"]):has(button[data-slot="global-nav-badge"]) {
-      min-inline-size: var(--portal-baseline-mac-rail-width, var(--window-native-start, 0px));
-      max-inline-size: var(--portal-baseline-mac-rail-width, none);
+      min-inline-size: var(--window-native-start, 0px);
+      max-inline-size: none;
     }
     :root[data-shell="portal"] [data-slot="global-nav"][data-collapsed="true"]:not([data-dragging="true"]) :is(.portal-nav-row, button[data-slot="global-nav-badge"]) {
       justify-content: center;
@@ -561,29 +562,12 @@ function machineCSS(connections) {
 }
 
 export default {
-  id: 'portal-baseline',
+  id: 'portal-refined',
   name: 'Portal Refined',
   register(ctx) {
-    const desktop = window.hermesDesktop
-    const zoom = /Mac/i.test(navigator.platform) ? desktop?.zoom : null
-    let icons = ''
-    let previousCSS
-    let revision = 0
+    let disposed = false
 
-    function publish() {
-      // Keep the 60pt traffic lights centered with 11pt of clearance on both sides.
-      const factor = zoom?.factor?.()
-      const rail = Number.isFinite(factor) && factor > 0
-        ? `:root { --portal-baseline-mac-rail-width: ${82 / factor}px; }`
-        : ''
-      const customCSS = [theme.customCSS, rail, icons].join('\n')
-      if (customCSS === previousCSS) return
-      ctx.register({ id: 'theme', area: THEMES_AREA, data: { ...theme, customCSS } })
-      previousCSS = customCSS
-    }
-
-    async function refresh() {
-      const current = ++revision
+    async function loadMachineIcons() {
       let connections
       try {
         connections = await host.connections()
@@ -591,19 +575,16 @@ export default {
         // A Desktop host without a connection registry still gets the base theme.
         return
       }
-      if (current !== revision) return
-      icons = machineCSS(connections)
-      publish()
+      if (disposed) return
+      const icons = machineCSS(connections)
+      if (icons) {
+        const customCSS = `${theme.customCSS}\n${icons}`
+        ctx.register({ id: 'theme', area: THEMES_AREA, data: { ...theme, customCSS } })
+      }
     }
 
-    publish()
-    const offConnections = desktop?.connections?.onChanged?.(refresh)
-    const offZoom = zoom?.onChanged?.(publish)
-    ctx.onDispose(() => {
-      revision++
-      offConnections?.()
-      offZoom?.()
-    })
-    void refresh()
+    ctx.register({ id: 'theme', area: THEMES_AREA, data: theme })
+    ctx.onDispose(() => { disposed = true })
+    void loadMachineIcons()
   }
 }

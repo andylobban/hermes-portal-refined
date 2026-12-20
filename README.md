@@ -6,8 +6,8 @@ group chat button into the Chats header.
 
 ## Install
 
-This version targets Hermes Desktop 1.0.7 or later. It uses the same theme ID
-as the original Portal Refined. Install only one version at a time.
+This version targets Hermes Desktop 1.0.7 or later. Your existing Portal
+Refined theme selection carries over. Install only one version at a time.
 
 1. Save [desktop/plugin.js](desktop/plugin.js) as `plugin.js`. On GitHub,
    click **Download raw file**.
@@ -41,10 +41,10 @@ Portal Refined styles the built-in Search button. Click it in either sidebar
 layout, or press ⌘K on Mac. When the sidebar is collapsed or partly open,
 Hermes skips the button in the Tab order and hides it from screen readers.
 
-The theme reads connection names and types through the Desktop SDK to draw
-the machine icons. If two machines share a name but have different types,
-the theme leaves out the icon. It listens for connection changes and uses
-the macOS zoom level to keep the sidebar aligned with the window controls.
+The theme reads connection names and types through the Desktop SDK when it
+loads. If two machines share a name but have different types, the theme
+leaves out the icon. After changing a connection, run **Reload desktop
+plugins** to refresh its icon.
 
 The theme makes no network requests, writes no files, and runs no shell
 commands. Its CSS depends on the Portal layout and may need updates when
