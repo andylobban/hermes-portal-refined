@@ -191,6 +191,55 @@ const theme = {
     :root[data-shell="portal"]:not([data-portal-sheet]) [data-tree-group][data-window-top] > [data-panel-header] [data-zone-tabstrip] {
       align-self: stretch;
     }
+    /* Keep the same gutter on both sides of each horizontal tab. */
+    :root[data-shell="portal"] [data-tree-group] > [data-panel-header] [data-zone-tabstrip]
+      [data-slot="pane-tab"]:not([data-vertical]) {
+      --portal-refined-tab-padding: .75rem;
+      padding-inline: var(--portal-refined-tab-padding);
+
+      &[data-closeable] {
+        --pane-tab-close-width: 1.125rem;
+
+        & > [data-slot="pane-tab-close"] {
+          left: var(--portal-refined-tab-padding);
+          right: auto;
+          width: var(--pane-tab-close-width);
+          opacity: 0;
+          pointer-events: none;
+        }
+        & > [data-slot="pane-tab-close"] > button {
+          justify-items: start;
+        }
+        &:is(:hover, :focus-visible) {
+          --portal-refined-tab-icon-opacity: 0;
+
+          & > [data-slot="pane-tab-close"] {
+            opacity: 1;
+            pointer-events: auto;
+          }
+        }
+        & > .pane-tab-content {
+          padding-inline: var(--pane-tab-close-width);
+          mask-image: none;
+        }
+      }
+      & > .pane-tab-content > span:first-child:has(+ [data-slot="pane-tab-label"]) {
+        margin-inline: 0;
+
+        & > .tab-key-hint-icon > span {
+          margin-inline: 0;
+        }
+      }
+      /* Match the close glyph's left edge while keeping its wider hit area. */
+      &:dir(ltr) > .pane-tab-content:has(> span:first-child + [data-slot="pane-tab-label"]):not(:has([data-slot="chat-agent-tab-avatar"])) {
+        padding-inline: 0;
+
+        & > span:first-child {
+          min-inline-size: .6875rem;
+          opacity: var(--portal-refined-tab-icon-opacity, 1);
+        }
+      }
+    }
     :root[data-shell="portal"]:not([data-portal-sheet]) [data-tree-group][data-window-top] > [data-panel-header] :is([role="tab"], .portal-chrome-button, .portal-panel-more-tool, button[data-size="icon-xs"]),
     :root[data-shell="portal"]:not([data-portal-sheet]) .portal-sidebar .portal-sidebar-head .portal-sidebar-search-toggle {
       align-self: center;
